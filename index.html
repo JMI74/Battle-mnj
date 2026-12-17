@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+  <title>Battle M-N-J</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <h1>Battle M-N-J</h1>
+
+    <section id="screen-select" class="screen">
+      <p class="lead">Qui joue ?</p>
+      <div id="player-buttons" class="players"></div>
+      <h2>Top 10</h2>
+      <p id="top10-select-status" class="status"></p>
+      <table class="top10" id="top10-select"></table>
+    </section>
+
+    <section id="screen-game" class="screen hidden">
+      <div class="hud">
+        <span id="hud-player"></span>
+        <span id="hud-score">Score : 0</span>
+        <span id="hud-level">Niveau 1</span>
+        <span id="hud-state"></span>
+        <button id="btn-sound" class="icon-btn" type="button" title="Couper / remettre le son (touche M)"></button>
+      </div>
+      <div id="stage">
+        <canvas id="minimap"></canvas>
+        <div id="banner" class="banner hidden"></div>
+      </div>
+      <p class="help">Flèches ou ZQSD (glisser le doigt sur mobile) · P = pause · M = son</p>
+    </section>
+
+    <section id="screen-over" class="screen hidden">
+      <h2>Partie terminée</h2>
+      <p id="final-score" class="lead"></p>
+      <p id="save-status" class="status"></p>
+      <h2>Top 10</h2>
+      <table class="top10" id="top10-over"></table>
+      <button id="btn-replay" class="primary">Rejouer</button>
+    </section>
+  </main>
+  <script type="importmap">
+    { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Anyone may read the scores and add a new one; nobody may change or delete one.
+    match /scores/{scoreId} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasOnly(['player', 'score', 'playedAt'])
+        && request.resource.data.keys().hasAll(['player', 'score', 'playedAt'])
+        && request.resource.data.player in ['M', 'N', 'J']
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.score <= 100000
+        && request.resource.data.playedAt == request.time;
+      allow update, delete: if false;
+    }
+    // Everything else is closed.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
